@@ -293,6 +293,10 @@ const scenes = ROOMS.map((r,ri) => {
   d.appendChild(im); scenesEl.appendChild(d); return {d, im};
 });
 const want = ri => { const sc = scenes[ri]; if(sc && !sc.im.srcset) sc.im.srcset = set(ROOMS[ri].id); };
+/* after the page loads, fetch the other rooms one at a time, so jumping to a tab never lands on a room
+   whose photo has not started downloading (a black screen on a slow connection) */
+addEventListener('load', async () => { for (let ri = 1; ri < ROOMS.length; ri++) { want(ri); const im = scenes[ri].im;
+  if (!im.complete) await new Promise(res => { im.addEventListener('load', res, {once:true}); im.addEventListener('error', res, {once:true}); setTimeout(res, 8000); }); } });
 
 ROOMS.forEach((r,ri) => { const i = document.createElement('i'); i.innerHTML = '<b></b>'; i.onclick = () => goRoom(ri); barsEl.appendChild(i); });
 tabs.forEach(t => t.onclick = () => goRoom(ROOMS.findIndex(r => r.g === +t.dataset.g)));
