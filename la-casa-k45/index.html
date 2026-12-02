@@ -418,5 +418,44 @@ if (window.Lenis && !/[?&]rec/.test(location.search)) {
 })();
 if(/[?&]clean/.test(location.search)){const rb=document.querySelector('.ribbon'); if(rb) rb.remove();}
 </script>
+<!--lightbox-->
+<style>
+.gal img{cursor:zoom-in}
+.lbx{position:fixed;inset:0;z-index:999;background:rgba(10,10,10,.92);display:none;align-items:center;justify-content:center;opacity:0;transition:opacity .25s}
+.lbx.on{display:flex}.lbx.show{opacity:1}
+.lbx img{max-width:92vw;max-height:84vh;width:auto;height:auto;border-radius:12px;display:block;box-shadow:0 20px 60px rgba(0,0,0,.5)}
+.lbx figcaption{position:absolute;bottom:3vh;left:0;right:0;text-align:center;color:#fff;font-size:18px}
+.lbx button{all:unset;cursor:pointer;position:absolute;width:52px;height:52px;border-radius:50%;background:rgba(255,255,255,.12);display:grid;place-items:center;color:#fff;transition:background .2s}
+.lbx button:hover{background:rgba(255,255,255,.25)}
+.lbx button svg{width:24px;height:24px}
+.lbx .lx{top:24px;left:24px}.lbx .lp{right:24px;top:50%;transform:translateY(-50%)}.lbx .ln{left:24px;top:50%;transform:translateY(-50%)}
+</style>
+<div class="lbx" role="dialog" aria-modal="true">
+<button class="lx" aria-label="סגירה"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+<button class="lp" aria-label="הקודמת"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></button>
+<button class="ln" aria-label="הבאה"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg></button>
+<img alt=""><figcaption></figcaption>
+</div>
+<script>
+(() => {
+  const box = document.querySelector('.lbx'), big = box.querySelector('img'), cap = box.querySelector('figcaption');
+  const imgs = [...document.querySelectorAll('.gal img')]; let i = 0;
+  if (!imgs.length) return;
+  const L = () => (typeof lenis !== 'undefined' ? lenis : null);
+  const show = n => { i = (n + imgs.length) % imgs.length; big.src = imgs[i].currentSrc || imgs[i].src;
+    const fc = imgs[i].closest('figure')?.querySelector('figcaption'); cap.textContent = fc ? fc.textContent : ''; };
+  const open = n => { show(n); box.classList.add('on'); requestAnimationFrame(() => box.classList.add('show')); try { L()?.stop(); } catch(_){} };
+  const close = () => { box.classList.remove('show'); setTimeout(() => box.classList.remove('on'), 250); try { L()?.start(); } catch(_){} };
+  imgs.forEach((im, n) => im.addEventListener('click', ev => { ev.preventDefault(); open(n); }));
+  box.querySelector('.lx').onclick = close;
+  box.querySelector('.lp').onclick = ev => { ev.stopPropagation(); show(i - 1); };
+  box.querySelector('.ln').onclick = ev => { ev.stopPropagation(); show(i + 1); };
+  box.addEventListener('click', ev => { if (ev.target === box) close(); });
+  box.addEventListener('wheel', ev => ev.preventDefault(), {passive: false});
+  addEventListener('keydown', ev => { if (!box.classList.contains('on')) return;
+    if (ev.key === 'Escape') close(); else if (ev.key === 'ArrowLeft') show(i + 1); else if (ev.key === 'ArrowRight') show(i - 1); });
+})();
+</script>
+<!--/lightbox-->
 </body>
 </html>
