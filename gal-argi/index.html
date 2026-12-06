@@ -144,7 +144,21 @@ body{font-family:"Fb Ogen","Heebo",sans-serif;background:#111;color:var(--ink);-
   .gal{columns:2;column-gap:10px}
   .gal figcaption{font-size:15px}
   .final{flex-direction:column;align-items:flex-start;padding:34px 24px}
-  .ribbon{bottom:auto;top:12px;left:12px;transform:none;font-size:10px;padding:5px 10px}
+  .ribbon{position:absolute;bottom:auto;top:10px;font-size:10px;padding:5px 10px}
+  /* phone: the stage fits the visible screen (no bars hidden under the browser toolbar),
+     the logo sits under the ribbon, and the panel shows only the detail in focus, as a caption */
+  .stage{height:100svh}
+  .txtlogo{right:auto;left:50%;transform:translateX(-50%);top:44px;align-items:center}
+  .txtlogo{top:42px}
+  .txtlogo b{font-size:15px}.txtlogo span{font-size:8px;white-space:nowrap;letter-spacing:.12em}
+  .tabs{top:90px}
+  .panel{bottom:34px;padding:14px 18px;transition:opacity .35s}
+  .mat{display:none;min-width:0}
+  .mat.on{display:flex}
+  #mats:has(.mat.on) .mat:not(.on){opacity:1}
+  .panel:not(:has(.mat.on)){opacity:0}
+  .item{padding:16px 18px}
+  .items{gap:10px}
 }
 </style>
 </head>
