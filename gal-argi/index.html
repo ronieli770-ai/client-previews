@@ -389,7 +389,8 @@ if(/[?&]clean/.test(location.search)){const rb=document.querySelector('.ribbon')
   .m-pin{position:absolute;width:24px;height:24px;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle,#fff 0 7px,transparent 7.5px);box-shadow:inset 0 0 0 1.5px #fff,0 0 0 1px rgba(0,0,0,.18),0 2px 10px rgba(0,0,0,.45);cursor:pointer}
   .m-pin::before{content:"";position:absolute;inset:-14px}
   .m-pin.on::after{content:"";position:absolute;inset:-4px;border-radius:50%;border:1px solid rgba(255,255,255,.85);animation:ping 2.4s ease-out infinite}
-  .m-pc{position:absolute;right:calc(100% + 12px);top:50%;transform:translateY(-50%);width:200px;background:rgba(255,255,255,.88);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border-radius:12px;padding:12px 14px;display:flex;flex-direction:column;gap:2px;color:#000;line-height:1.2;pointer-events:none;box-shadow:0 4px 18px rgba(0,0,0,.18)}
+  .m-pc{position:absolute;right:calc(100% + 12px);top:50%;transform:translateY(-50%);width:200px;background:rgba(255,255,255,.88);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border-radius:12px;padding:12px 14px;display:flex;flex-direction:column;gap:2px;color:#000;line-height:1.2;pointer-events:none;box-shadow:0 4px 18px rgba(0,0,0,.18);opacity:0;transform:translateY(-50%) translateX(10px) scale(.55);transform-origin:right center;transition:opacity .22s ease,transform .45s cubic-bezier(.34,1.5,.6,1)}
+  .m-pin.cv .m-pc{opacity:1;transform:translateY(-50%)}
   .m-pc b{font-weight:700;font-size:18px}
   .m-pc span{font-weight:400;font-size:15px}
   .m-card{display:none !important;position:absolute;z-index:3;width:210px;background:rgba(255,255,255,.88);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border-radius:12px;padding:14px 16px;display:flex;flex-direction:column;gap:2px;color:#000;line-height:1.2;opacity:0;transition:opacity .3s;pointer-events:none}
@@ -502,6 +503,9 @@ if(/[?&]clean/.test(location.search)){const rb=document.querySelector('.ribbon')
     let act = focus, best = g.W*.32;
     if (act < 0) room.r.pins.forEach((p,k) => { const d = Math.abs(cur + p.x/100*g.Wi - g.W/2); if (d < best){ best = d; act = k; } });
     room.pins.forEach((e,k) => e.classList.toggle('on', k === act));
+    /* a card opens only once the whole card fits inside the screen, left of its dot */
+    room.r.pins.forEach((p,k) => { const x = cur + p.x/100*g.Wi, e = room.pins[k], on = e.classList.contains('cv'), m = on ? 4 : 14;
+      e.classList.toggle('cv', x - 224 >= m && x <= g.W - m); });
     const atEnd = target >= g.max - 2, atStart = target <= g.min + 2;
     fwd.classList.toggle('wide', atEnd); fwd.querySelector('span').textContent = atEnd ? label(ri + 1) : '';
     back.classList.toggle('wide', atStart && ri > 0); back.querySelector('span').textContent = atStart && ri > 0 ? 'חזרה' : '';
