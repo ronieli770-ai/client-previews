@@ -464,11 +464,11 @@ if(/[?&]clean/.test(location.search)){const rb=document.querySelector('.ribbon')
   const geo = () => { const room = rooms[ri], W = tourEl.clientWidth, H = tourEl.clientHeight;
     const ratio = room.im.naturalWidth ? room.im.naturalWidth/room.im.naturalHeight : 1.5, Wi = Math.max(W, H*ratio);
     return {W, H, Wi, min: W - Wi, max: 0}; };
-  const label = n => n >= rooms.length ? 'לכל התמונות' : rooms[n].r.g === rooms[ri].r.g ? IN[rooms[n].r.g] : TO[rooms[n].r.g];
+  const label = n => n >= rooms.length ? 'על הבית' : rooms[n].r.g === rooms[ri].r.g ? IN[rooms[n].r.g] : TO[rooms[n].r.g];
   const hideHint = () => { if (!hinted){ hinted = true; hint.classList.add('off'); } };
 
   function show(n, dir){
-    if (n >= rooms.length){ leave('.gallery'); return; }
+    if (n >= rooms.length){ leave('.after'); return; }
     if (n < 0 || busy) return;
     const old = rooms[ri], nw = rooms[n], first = !old.d.classList.contains('on');
     if (!first && n !== ri){
