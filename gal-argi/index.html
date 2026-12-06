@@ -586,5 +586,47 @@ if(/[?&]clean/.test(location.search)){const rb=document.querySelector('.ribbon')
 })();
 </script>
 <!--/lightbox-->
+<!--tone tuner (only with ?tune)-->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="tuneF" color-interpolation-filters="sRGB"><feColorMatrix id="tuneM" type="matrix" values="1 0 0 0 0 0 1 0 0 0 0 0 1 0 0 0 0 0 1 0"/></filter></svg>
+<style>
+.tuned img{filter:url(#tuneF)}
+.tuner{position:fixed;left:12px;right:12px;bottom:84px;z-index:300;max-width:380px;margin:0 auto;background:rgba(20,20,20,.72);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);color:#fff;border-radius:16px;padding:14px 16px;font-family:"Fb Ogen","Heebo",sans-serif;font-size:14px;direction:rtl;display:flex;flex-direction:column;gap:10px}
+.tuner .row{display:flex;flex-direction:column;gap:4px}
+.tuner .ends{display:flex;justify-content:space-between;opacity:.85;font-size:13px}
+.tuner input{width:100%;accent-color:#fff;direction:rtl;margin:0}
+.tuner .foot{display:flex;justify-content:space-between;align-items:center;font-size:13px}
+.tuner .foot b{font-family:"Roboto",sans-serif;font-weight:500;direction:ltr}
+.tuner button{all:unset;cursor:pointer;padding:6px 12px;border-radius:999px;background:rgba(255,255,255,.18)}
+.tuner.min .row,.tuner.min .foot b{display:none}
+</style>
+<script>
+(function(){
+  if (!/[?&]tune/.test(location.search)) return;
+  const saved = JSON.parse(localStorage.getItem('galTune') || '{"a":0,"b":0}');
+  const box = document.createElement('div'); box.className = 'tuner';
+  box.innerHTML = '<div class="row"><div class="ends"><span>ורוד</span><span>כחול</span></div><input type="range" min="-100" max="100" value="'+saved.a+'" id="tA"></div>'
+    + '<div class="row"><div class="ends"><span>צהוב</span><span>הניגוד שלו: כחול-סגול</span></div><input type="range" min="-100" max="100" value="'+saved.b+'" id="tB"></div>'
+    + '<div class="foot"><b id="tV"></b><span style="display:flex;gap:6px"><button id="tR">איפוס</button><button id="tH">הסתרה</button></span></div>';
+  document.body.appendChild(box);
+  const A = box.querySelector('#tA'), B = box.querySelector('#tB'), V = box.querySelector('#tV'), M = document.getElementById('tuneM');
+  function apply(){
+    const a = +A.value, b = +B.value; let r = 1, g = 1, bl = 1;
+    if (a < 0){ const m = -a/100; r *= 1 + .14*m; g *= 1 - .08*m; bl *= 1 + .07*m; }
+    else { const m = a/100; r *= 1 - .10*m; g *= 1 - .01*m; bl *= 1 + .16*m; }
+    if (b < 0){ const m = -b/100; r *= 1 + .08*m; g *= 1 + .05*m; bl *= 1 - .20*m; }
+    else { const m = b/100; r *= 1 - .05*m; g *= 1 - .09*m; bl *= 1 + .16*m; }
+    M.setAttribute('values', r.toFixed(3)+' 0 0 0 0 0 '+g.toFixed(3)+' 0 0 0 0 0 '+bl.toFixed(3)+' 0 0 0 0 0 1 0');
+    document.documentElement.classList.toggle('tuned', a !== 0 || b !== 0);
+    V.textContent = 'A ' + a + ' | B ' + b;
+    localStorage.setItem('galTune', JSON.stringify({a, b}));
+  }
+  A.oninput = B.oninput = apply;
+  box.querySelector('#tR').onclick = () => { A.value = 0; B.value = 0; apply(); };
+  box.querySelector('#tH').onclick = e => { box.classList.toggle('min'); e.target.textContent = box.classList.contains('min') ? 'גוונים' : 'הסתרה'; };
+  ['pointerdown','touchstart'].forEach(t => box.addEventListener(t, e => e.stopPropagation()));
+  apply();
+})();
+</script>
+<!--/tone tuner-->
 </body>
 </html>
