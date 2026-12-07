@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
+<script>if(/[?&]embed=1/.test(location.search))document.documentElement.classList.add("embed")</script>
 <title>דובדבן ביצוע · משרד סטודיו גד הלפרין (הדמיה)</title>
 <link rel="preload" as="image" type="image/webp" imagesrcset="media/rooms/s1-1200.webp 1200w, media/rooms/s1-2400.webp 2400w" imagesizes="100vw">
 <script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
@@ -375,6 +376,17 @@ if (window.Lenis && !/[?&]rec/.test(location.search)) {
 (function frame(t){ if (lenis) lenis.raf(t); if (innerWidth > 860) onScroll(); requestAnimationFrame(frame); })(performance.now());
 if(/[?&]clean/.test(location.search)){const rb=document.querySelector('.ribbon'); if(rb) rb.remove();}
 </script>
+
+<style>
+.embed .after,.embed .m-hero,.embed .ribbon{display:none !important}
+.embed body{background:#000}
+.emb-x{display:none}
+.embed .emb-x{display:flex;position:fixed;top:18px;right:18px;z-index:200;align-items:center;gap:8px;flex-direction:row-reverse;height:48px;padding:0 18px;border:0;border-radius:999px;background:rgba(255,255,255,.88);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);font-family:"Fb Ogen","Heebo",sans-serif;font-weight:700;font-size:17px;color:#111;cursor:pointer}
+.embed .emb-x svg{width:20px;height:20px}
+@media (max-width:860px){.embed .emb-x{display:none}}
+</style>
+<button class="emb-x" id="embX" type="button"><span>חזרה לקטלוג</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+<script>document.getElementById('embX').onclick=()=>parent.postMessage('cat-close','*');</script>
 <!--phone tour-->
 <style>
 .m-hero,.m-tour{display:none}
@@ -559,7 +571,9 @@ if(/[?&]clean/.test(location.search)){const rb=document.querySelector('.ribbon')
   function closeTour(){
     open = false; cancelAnimationFrame(raf); tourEl.classList.remove('on');
     document.documentElement.style.overflow = ''; try { window.lenis && lenis.start(); } catch(_){}
+    if (document.documentElement.classList.contains('embed')) parent.postMessage('cat-close','*');
   }
+  if (document.documentElement.classList.contains('embed') && matchMedia('(max-width:860px)').matches) setTimeout(openTour, 60);
   openBtn.onclick = openTour;
   document.getElementById('mExit').onclick = closeTour;
   /* leaving the tour slides it up and lands the visitor on the next part of the page, as if the scroll just carried on */
