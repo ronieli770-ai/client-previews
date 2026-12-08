@@ -144,7 +144,21 @@ body{font-family:"Fb Ogen","Heebo",sans-serif;background:#111;color:var(--ink);-
   .gal{columns:2;column-gap:10px}
   .gal figcaption{font-size:15px}
   .final{flex-direction:column;align-items:flex-start;padding:34px 24px}
-  .ribbon{bottom:auto;top:12px;left:12px;transform:none;font-size:10px;padding:5px 10px}
+  .ribbon{position:absolute;bottom:auto;top:10px;font-size:10px;padding:5px 10px}
+  /* phone: the stage fits the visible screen (no bars hidden under the browser toolbar),
+     the logo sits under the ribbon, and the panel shows only the detail in focus, as a caption */
+  .stage{height:100svh}
+  .txtlogo{right:auto;left:50%;transform:translateX(-50%);top:44px;align-items:center}
+  .txtlogo{top:42px}
+  .txtlogo b{font-size:15px}.txtlogo span{font-size:8px;white-space:nowrap;letter-spacing:.12em}
+  .tabs{top:90px}
+  .panel{bottom:34px;padding:14px 18px;transition:opacity .35s}
+  .mat{display:none;min-width:0}
+  .mat.on{display:flex}
+  #mats:has(.mat.on) .mat:not(.on){opacity:1}
+  .panel:not(:has(.mat.on)){opacity:0}
+  .item{padding:16px 18px}
+  .items{gap:10px}
 }
 </style>
 </head>
@@ -181,6 +195,18 @@ body{font-family:"Fb Ogen","Heebo",sans-serif;background:#111;color:var(--ink);-
   </div>
 </div>
 
+<!-- phone only: a hero that leaves the next section peeking, and a button that opens the tour -->
+<section class="m-hero">
+  <img src="media/rooms/s1-1200.webp" alt="" fetchpriority="high">
+  <div class="m-logo"><b>SARAH AKNIN</b><span>INTERIOR DESIGN</span></div>
+  <div class="m-txt">
+    <span class="m-k">פרויקט נבחר</span>
+    <h1>הבית בחורש</h1>
+    <div class="m-meta"><span>בית בעתלית</span><span>עיצוב פנים והום סטיילינג</span></div>
+    <button class="btn m-open" id="mOpen"><span>לסיור בבית</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l11-6.5a1 1 0 0 0 0-1.72l-11-6.5A1 1 0 0 0 8 5.5z"/></svg></button>
+  </div>
+</section>
+
 <div class="after">
   <section class="incl">
     <div class="txt">
@@ -198,7 +224,7 @@ body{font-family:"Fb Ogen","Heebo",sans-serif;background:#111;color:var(--ink);-
 
   <div class="final">
     <div class="txt">
-      <h2>מתכננים בית?</h2>
+      <h2><span class="d-only">מתכננים בית?</span><span class="m-only">רוצים בית כזה?</span></h2>
       <p>אשמח להכיר ולשמוע על הבית שלכם.</p>
       <div class="addr">עתלית</div>
     </div>
@@ -324,9 +350,210 @@ if (window.Lenis && !/[?&]rec/.test(location.search)) {
   lenis = window.lenis = new Lenis({lerp: .08, smoothWheel: true});
   document.documentElement.classList.add('lenis');
 }
-(function frame(t){ if (lenis) lenis.raf(t); onScroll(); requestAnimationFrame(frame); })(performance.now());
+(function frame(t){ if (lenis) lenis.raf(t); if (innerWidth > 860) onScroll(); requestAnimationFrame(frame); })(performance.now());
 if(/[?&]clean/.test(location.search)){const rb=document.querySelector('.ribbon'); if(rb) rb.remove();}
 </script>
+<!--phone tour-->
+<style>
+.m-hero,.m-tour{display:none}
+.m-only{display:none}
+@media (max-width:860px){.m-only{display:inline}.d-only{display:none}}
+@media (max-width:860px){
+  .tour{display:none}
+  .m-hero{display:block;position:relative;height:78svh;overflow:hidden;background:#000;color:#fff;font-family:"Fb Ogen","Heebo",sans-serif}
+  .m-hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:62% 50%}
+  .m-hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.5) 0,rgba(0,0,0,0) 28%,rgba(0,0,0,0) 42%,rgba(0,0,0,.78) 100%)}
+  .m-logo,.m-tour .m-logo{position:absolute;top:44px;left:0;right:0;z-index:2;direction:ltr;display:flex;flex-direction:column;align-items:center;color:#fff;font-family:"Roboto",sans-serif;letter-spacing:.18em;line-height:1.3}
+  .m-logo b{font-weight:500;font-size:15px}
+  .m-logo span{font-weight:300;font-size:8px;opacity:.85;letter-spacing:.12em;white-space:nowrap}
+  .m-txt{position:absolute;right:20px;left:20px;bottom:28px;z-index:2;display:flex;flex-direction:column;align-items:flex-start;gap:10px}
+  .m-k{font-size:15px;opacity:.85}
+  .m-txt h1{font-weight:700;font-size:44px;line-height:.98}
+  .m-meta{display:flex;gap:12px;font-size:15px;opacity:.9;flex-wrap:wrap}
+  .m-meta span+span::before{content:"";display:inline-block;width:5px;height:5px;border-radius:50%;background:#fff;opacity:.7;margin-left:12px;vertical-align:middle}
+  .m-open{margin-top:8px;height:56px;font-size:18px;border:0;cursor:pointer;font-family:inherit}
+
+
+  .m-tour{display:block;position:fixed;inset:0;z-index:100;background:#000;opacity:0;pointer-events:none;transition:opacity .35s;overflow:hidden;font-family:"Fb Ogen","Heebo",sans-serif;-webkit-user-select:none;user-select:none}
+  .m-tour.on{opacity:1;pointer-events:auto}
+  .m-tour.up{transform:translateY(-14%) !important;transition:opacity .4s,transform .5s cubic-bezier(.3,.7,.2,1)}
+  .m-stage{position:absolute;inset:0;touch-action:none;cursor:grab}
+  .m-stage.drag{cursor:grabbing}
+  .m-room{position:absolute;top:0;left:0;height:100%;will-change:transform,opacity;opacity:0;transition:opacity .7s ease,scale .8s cubic-bezier(.2,.7,.2,1);scale:1;transform-origin:50% 55%}
+  .m-room.on{opacity:1}
+  .m-room.fwd-out{opacity:0;scale:1.14}
+  .m-room.back-out{opacity:0;scale:.92}
+  .m-room.fwd-in{opacity:0;scale:.92;transition:none}
+  .m-room.back-in{opacity:0;scale:1.14;transition:none}
+  .m-room img{height:100%;width:auto;max-width:none;display:block;pointer-events:none}
+  .m-shade{position:absolute;left:0;right:0;top:0;height:170px;background:linear-gradient(180deg,rgba(0,0,0,.6),rgba(0,0,0,0));pointer-events:none;z-index:2}
+  .m-shade.b{top:auto;bottom:0;height:150px;background:linear-gradient(0deg,rgba(0,0,0,.55),rgba(0,0,0,0))}
+  /* one dot style everywhere: white, with a soft shadow so it reads on light walls too */
+  .m-pin{position:absolute;width:24px;height:24px;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle,#fff 0 7px,transparent 7.5px);box-shadow:inset 0 0 0 1.5px #fff,0 0 0 1px rgba(0,0,0,.18),0 2px 10px rgba(0,0,0,.45);cursor:pointer}
+  .m-pin::before{content:"";position:absolute;inset:-14px}
+  .m-pin.on::after{content:"";position:absolute;inset:-4px;border-radius:50%;border:1px solid rgba(255,255,255,.85);animation:ping 2.4s ease-out infinite}
+  .m-pc{position:absolute;right:calc(100% + 12px);top:50%;transform:translateY(-50%);width:200px;background:rgba(255,255,255,.88);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border-radius:12px;padding:12px 14px;display:flex;flex-direction:column;gap:2px;color:#000;line-height:1.2;pointer-events:none;box-shadow:0 4px 18px rgba(0,0,0,.18);opacity:0;transform:translateY(-50%) translateX(10px) scale(.55);transform-origin:right center;transition:opacity .22s ease,transform .45s cubic-bezier(.34,1.5,.6,1)}
+  .m-pin.cv .m-pc{opacity:1;transform:translateY(-50%)}
+  .m-pc b{font-weight:700;font-size:18px}
+  .m-pc span{font-weight:400;font-size:15px}
+  .m-card{display:none !important;position:absolute;z-index:3;width:210px;background:rgba(255,255,255,.88);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border-radius:12px;padding:14px 16px;display:flex;flex-direction:column;gap:2px;color:#000;line-height:1.2;opacity:0;transition:opacity .3s;pointer-events:none}
+  .m-card.on{opacity:1}
+  .m-card b{font-weight:700;font-size:18px}
+  .m-card span{font-weight:400;font-size:15px}
+  .m-tabs{position:absolute;top:92px;left:12px;right:12px;display:flex;justify-content:center;gap:8px;z-index:4}
+  .m-tabs button{all:unset;cursor:pointer;color:#fff;font-size:15px;line-height:1.2;padding:7px 16px;border-radius:999px;background:rgba(255,255,255,.2);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);transition:background .3s}
+  .m-tabs button.on{background:rgba(255,255,255,.42)}
+  .m-arrow{all:unset;cursor:pointer;position:absolute;top:50%;z-index:4;height:48px;min-width:48px;padding:0;border-radius:999px;background:rgba(255,255,255,.24);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);color:#fff;display:flex;align-items:center;justify-content:center;gap:6px;font-size:15px;line-height:1;transform:translateY(-50%);transition:background .25s,opacity .3s;box-sizing:border-box}
+  .m-arrow svg{width:24px;height:24px;flex:none}
+  .m-arrow.wide{padding:0 14px 0 16px;background:rgba(255,255,255,.88);color:#111;font-weight:700}
+  .m-arrow.hide{opacity:0;pointer-events:none}
+  .m-fwd{left:12px}
+  .m-back{right:12px}
+  .m-hint{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:4;display:flex;flex-direction:column;align-items:center;gap:12px;padding:20px 24px;border-radius:20px;background:rgba(0,0,0,.45);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);color:#fff;font-size:18px;line-height:1.2;text-align:center;pointer-events:none;transition:opacity .5s;white-space:nowrap}
+  .m-hint svg{width:56px;height:32px;animation:drag-hint 1.8s ease-in-out infinite}
+  @keyframes drag-hint{0%,100%{transform:translateX(-10px)}50%{transform:translateX(10px)}}
+  .m-hint.off{opacity:0}
+  .m-exit{all:unset;cursor:pointer;position:absolute;bottom:22px;left:50%;transform:translateX(-50%);z-index:6;height:56px;padding:0 24px;border-radius:999px;background:rgba(255,255,255,.24);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);color:#fff;display:flex;align-items:center;gap:10px;font-size:18px;font-weight:700;white-space:nowrap}
+  .m-exit svg{width:24px;height:24px}
+  .m-end{position:absolute;inset:0;z-index:5;background:rgba(0,0,0,.62);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;color:#fff;text-align:center;padding:0 24px;opacity:0;pointer-events:none;transition:opacity .4s}
+  .m-end.on{opacity:1;pointer-events:auto}
+  .m-end h2{font-weight:700;font-size:34px;line-height:1;margin-bottom:8px}
+  .m-end .btn{height:56px;font-size:18px;border:0;cursor:pointer;font-family:inherit}
+  .m-end .btn.ghost{background:rgba(255,255,255,.2);color:#fff;backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px)}
+  .m-end .btn.ghost svg{color:#fff}
+
+  /* about: compact two-up cards */
+  .items{grid-template-columns:1fr 1fr;gap:8px}
+  .item{flex-direction:column;gap:10px;padding:14px;border-radius:14px}
+  .item .sq{width:18px;height:18px;border-radius:4px}
+  .item div{font-size:15px}
+  /* gallery: one photo under the other, full width, every photo in its own shape */
+  .gal{columns:1}
+  .gal figure{margin:0 0 22px}
+}
+</style>
+<div class="m-tour" id="mTour" role="dialog" aria-modal="true" aria-label="סיור בבית">
+  <div class="m-stage" id="mStage"></div>
+  <div class="m-shade"></div><div class="m-shade b"></div>
+  <div class="m-logo"><b>SARAH AKNIN</b><span>INTERIOR DESIGN</span></div>
+  <nav class="m-tabs" id="mTabs"><button data-g="0">הסלון</button><button data-g="1">המטבח</button><button data-g="2">פינת האוכל</button></nav>
+  <div class="m-card" id="mCard"><b></b><span></span></div>
+  <button class="m-arrow m-back" id="mBack" aria-label="אחורה"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg><span></span></button>
+  <button class="m-arrow m-fwd" id="mFwd" aria-label="קדימה"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg><span></span></button>
+  <div class="m-hint" id="mHint"><svg viewBox="0 0 56 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 16h40M14 10l-6 6 6 6M42 10l6 6-6 6"/></svg>גררו לצדדים<br>כדי לטייל בחדר</div>
+  <button class="m-exit" id="mExit"><span>יציאה מהסיור</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h4a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-4"/><path d="M10 8l-4 4 4 4M6 12h10"/></svg></button>
+</div>
+<script>
+(() => {
+  /* Phone tour, fully in the visitor's hands: drag the photo sideways (or use the arrows) to look around
+     the room. Past the room's edge the arrow names the next room, and stepping on walks forward into it. */
+  const tourEl = document.getElementById('mTour'), stageEl = document.getElementById('mStage'), card = document.getElementById('mCard');
+  const hint = document.getElementById('mHint'), openBtn = document.getElementById('mOpen');
+  const fwd = document.getElementById('mFwd'), back = document.getElementById('mBack');
+  const tabsM = [...document.querySelectorAll('#mTabs button')];
+  const TO = ['לסלון','למטבח','לפינת האוכל'], IN = ['עוד בסלון','עוד במטבח','עוד בפינת האוכל'];
+  const rooms = ROOMS.map(r => {
+    const d = document.createElement('div'); d.className = 'm-room';
+    const im = document.createElement('img'); im.alt = ''; im.decoding = 'async'; im.sizes = '160vh'; im.draggable = false; d.appendChild(im);
+    const pins = r.pins.map((p,k) => { const e = document.createElement('div'); e.className = 'm-pin';
+      e.style.left = p.x + '%'; e.style.top = p.y + '%'; e.dataset.k = k;
+      e.innerHTML = '<div class="m-pc"><b>' + p.t + '</b><span>' + p.s + '</span></div>'; d.appendChild(e); return e; });
+    stageEl.appendChild(d); return {r, d, im, pins};
+  });
+  let ri = 0, target = 0, cur = 0, open = false, raf = 0, drag = null, focus = -1, hinted = false, busy = false;
+  const geo = () => { const room = rooms[ri], W = tourEl.clientWidth, H = tourEl.clientHeight;
+    const ratio = room.im.naturalWidth ? room.im.naturalWidth/room.im.naturalHeight : 1.5, Wi = Math.max(W, H*ratio);
+    return {W, H, Wi, min: W - Wi, max: 0}; };
+  const label = n => n >= rooms.length ? 'על הבית' : rooms[n].r.g === rooms[ri].r.g ? IN[rooms[n].r.g] : TO[rooms[n].r.g];
+  const hideHint = () => { if (!hinted){ hinted = true; hint.classList.add('off'); } };
+
+  function show(n, dir){
+    if (n >= rooms.length){ leave('.after'); return; }
+    if (n < 0 || busy) return;
+    const old = rooms[ri], nw = rooms[n], first = !old.d.classList.contains('on');
+    if (!first && n !== ri){
+      busy = true; old.d.classList.add(dir > 0 ? 'fwd-out' : 'back-out'); old.d.classList.remove('on');
+      setTimeout(() => { old.d.classList.remove('fwd-out','back-out'); busy = false; }, 800);
+      nw.d.classList.add(dir > 0 ? 'fwd-in' : 'back-in');
+    }
+    ri = n; focus = -1;
+    const g = geo(); target = cur = dir < 0 ? g.max : g.min;  /* forward starts on the right edge, back on the left */
+    nw.d.style.transform = 'translate3d(' + cur + 'px,0,0)';
+    requestAnimationFrame(() => { nw.d.classList.remove('fwd-in','back-in'); nw.d.classList.add('on'); });
+    tabsM.forEach(b => b.classList.toggle('on', +b.dataset.g === nw.r.g));
+  }
+  const step = d => { hideHint(); const g = geo();
+    if (d > 0){ if (target >= g.max - 2) show(ri + 1, 1); else target = Math.min(g.max, target + g.W*.6); }
+    else { if (target <= g.min + 2) show(ri - 1, -1); else target = Math.max(g.min, target - g.W*.6); }
+    focus = -1; };
+  fwd.onclick = () => step(1); back.onclick = () => step(-1);
+
+  function frame(){
+    if (!open) return;
+    const g = geo(), room = rooms[ri];
+    let t = target;
+    if (drag){ if (t > g.max) t = g.max + (t - g.max)*.35; if (t < g.min) t = g.min + (t - g.min)*.35; }
+    else target = t = Math.min(g.max, Math.max(g.min, target));
+    cur += (t - cur) * (drag ? .55 : .14);
+    room.d.style.transform = 'translate3d(' + cur + 'px,0,0)';
+    /* the detail closest to the middle of the screen gets its card, to the left of its dot */
+    let act = focus, best = g.W*.32;
+    if (act < 0) room.r.pins.forEach((p,k) => { const d = Math.abs(cur + p.x/100*g.Wi - g.W/2); if (d < best){ best = d; act = k; } });
+    room.pins.forEach((e,k) => e.classList.toggle('on', k === act));
+    /* a card opens only once the whole card fits inside the screen, left of its dot */
+    room.r.pins.forEach((p,k) => { const x = cur + p.x/100*g.Wi, e = room.pins[k], on = e.classList.contains('cv'), m = on ? 4 : 14;
+      e.classList.toggle('cv', x - 224 >= m && x <= g.W - m); });
+    const atEnd = target >= g.max - 2, atStart = target <= g.min + 2;
+    fwd.classList.toggle('wide', atEnd); fwd.querySelector('span').textContent = atEnd ? label(ri + 1) : '';
+    back.classList.toggle('wide', atStart && ri > 0); back.querySelector('span').textContent = atStart && ri > 0 ? 'חזרה' : '';
+    back.classList.toggle('hide', atStart && ri === 0);
+    raf = requestAnimationFrame(frame);
+  }
+  stageEl.addEventListener('pointerdown', ev => { stageEl.setPointerCapture(ev.pointerId); stageEl.classList.add('drag');
+    drag = {x: ev.clientX, y: ev.clientY, t: target, lx: ev.clientX, lt: performance.now(), v: 0, moved: false}; });
+  stageEl.addEventListener('pointermove', ev => { if (!drag) return; const dx = ev.clientX - drag.x, dy = ev.clientY - drag.y;
+    if (drag.vert || (Math.abs(dy) > 14 && Math.abs(dy) > Math.abs(dx)*1.3 && !drag.moved)){ drag.vert = true; drag.dy = dy; tourEl.style.transform = 'translateY(' + Math.min(0, dy)*.35 + 'px)'; return; }
+    if (Math.abs(dx) > 6){ drag.moved = true; focus = -1; }
+    if (Math.abs(dx) > 20) hideHint();
+    const now = performance.now(); drag.v = (ev.clientX - drag.lx) / Math.max(1, now - drag.lt); drag.lx = ev.clientX; drag.lt = now;
+    target = drag.t + dx; });
+  stageEl.addEventListener('pointerup', ev => { if (!drag) return; const d = drag, g = geo(); drag = null; stageEl.classList.remove('drag');
+    if (d.vert){ tourEl.style.transform = ''; if (Math.abs(d.dy) > 60) leave(d.dy < 0 ? '.after' : null); return; }
+    if (!d.moved){ const pin = document.elementsFromPoint(ev.clientX, ev.clientY).find(e => e.classList && e.classList.contains('m-pin'));
+      if (pin && pin.closest('.m-room') === rooms[ri].d) focus = +pin.dataset.k; return; }
+    if (target > g.max + 70){ show(ri + 1, 1); return; }
+    if (target < g.min - 70 && ri > 0){ show(ri - 1, -1); return; }
+    target += d.v * 220; });
+  stageEl.addEventListener('pointercancel', () => { tourEl.style.transform = ''; drag = null; stageEl.classList.remove('drag'); });
+
+  function openTour(){
+    rooms.forEach(x => { if (!x.im.srcset) x.im.srcset = 'media/rooms/'+x.r.id+'-1200.webp 1200w, media/rooms/'+x.r.id+'-2400.webp '+(x.r.w||2400)+'w'; });
+    open = true; tourEl.classList.add('on'); document.documentElement.style.overflow = 'hidden';
+    try { window.lenis && lenis.stop(); } catch(_){}
+    hinted = false; hint.classList.remove('off');
+    rooms.forEach(x => x.d.classList.remove('on')); ri = 0; show(0, 1);
+    cancelAnimationFrame(raf); raf = requestAnimationFrame(frame);
+  }
+  function closeTour(){
+    open = false; cancelAnimationFrame(raf); tourEl.classList.remove('on');
+    document.documentElement.style.overflow = ''; try { window.lenis && lenis.start(); } catch(_){}
+  }
+  openBtn.onclick = openTour;
+  document.getElementById('mExit').onclick = closeTour;
+  /* leaving the tour slides it up and lands the visitor on the next part of the page, as if the scroll just carried on */
+  function leave(sel){
+    tourEl.classList.add('up'); closeTour();
+    const el = sel && document.querySelector(sel);
+    if (el){ const y = el.getBoundingClientRect().top + scrollY - 10;
+      if (window.lenis) lenis.scrollTo(y, {immediate: true, force: true}); else scrollTo(0, y); }
+    setTimeout(() => tourEl.classList.remove('up'), 500);
+  }
+  tourEl.addEventListener('wheel', ev => { if (open && Math.abs(ev.deltaY) > Math.abs(ev.deltaX) && Math.abs(ev.deltaY) > 25) leave(ev.deltaY > 0 ? '.after' : null); }, {passive: true});
+  tabsM.forEach(b => b.onclick = () => { hideHint(); const n = rooms.findIndex(x => x.r.g === +b.dataset.g); if (n !== ri) show(n, n > ri ? 1 : -1); });
+  addEventListener('keydown', ev => { if (!open) return; if (ev.key === 'Escape') closeTour(); else if (ev.key === 'ArrowLeft') step(1); else if (ev.key === 'ArrowRight') step(-1); });
+})();
+</script>
+<!--/phone tour-->
 <!--lightbox-->
 <style>
 .gal img{cursor:zoom-in}
