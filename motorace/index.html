@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
-<title>מוטורייס - סקיצה לדף הבית</title>
+<title>מוטורייס - דף הבית</title>
 <link rel="preload" href="assets/01/sky.webp" as="image">
 <link rel="preload" href="assets/01/valley.webp" as="image">
 <link rel="preload" href="assets/01/rocks.webp" as="image">
@@ -15,7 +15,7 @@
 /* מוטורייס - דף הבית מורכב. סקשנים: 01 פתיח + 02 בחרו את המסע.
    מקורות: index.html (01), "02 - בחרו את המסע - גרסה 2.html" (02). תיקון בסקשן - בקובץ המקור, ואז להרכיב מחדש. */
 @font-face{font-family:"Almoni";src:url(fonts/almoni-dl-aaa-regular.otf) format("opentype");font-weight:400;font-display:swap}
-@font-face{font-family:"Almoni";src:url(fonts/almoni-dl-aaa-bold.otf) format("opentype");font-weight:700;font-display:swap}
+@font-face{font-family:"Almoni";src:url(fonts/almoni-dl-aaa-black.otf) format("opentype");font-weight:700;font-display:swap}
 @font-face{font-family:"Almoni";src:url(fonts/almoni-dl-aaa-black.otf) format("opentype");font-weight:900;font-display:swap}
 :root{--u:calc(100vw / 1728);--red:#d7262e;--ink:#111;
   /* global section-title size in design px (all titles except the hero) */
@@ -188,7 +188,7 @@ img{display:block}
    so in the assembled page the glass is a soft milky white instead of a live blur */
 .scene .gcard .glass{-webkit-backdrop-filter:none;backdrop-filter:none;background:rgba(255,255,255,.82)}
 .scene .gcard:hover .glass{background:rgba(255,255,255,.9)}
-/* ---------- 03 - בחרו את הכרכרה ---------- */
+/* ---------- 03 - בחרו את הרכב ---------- */
 /* full screen height: the 1728x1117 stage fits inside the screen and stays centred; the grey panel fills the whole width */
 .fleet{--hu:calc(100vw / 1728);--u:min(var(--hu), calc(100svh / 1117));
   position:relative;height:100vh;height:100svh;overflow:hidden;background:#fff}
@@ -498,7 +498,7 @@ html body .site-header.on-about{background:linear-gradient(#f1f3f5 55%,rgba(241,
 
 @font-face{font-family:'Almoni DL AAA';src:url('fonts/almoni-dl-aaa-regular.otf') format('opentype');font-weight:400;font-display:swap}
 
-@font-face{font-family:'Almoni DL AAA';src:url('fonts/almoni-dl-aaa-bold.otf') format('opentype');font-weight:700;font-display:swap}
+@font-face{font-family:'Almoni DL AAA';src:url('fonts/almoni-dl-aaa-black.otf') format('opentype');font-weight:700;font-display:swap}
 
 @font-face{font-family:'Almoni DL AAA';src:url('fonts/almoni-dl-aaa-black.otf') format('opentype');font-weight:900;font-display:swap}
 
@@ -996,7 +996,7 @@ body.tour-open .tour{opacity:1;pointer-events:auto}
     </button>
   </section>
 
-  <section class="fleet" aria-label="בחרו את הכרכרה שלכם">
+  <section class="fleet" aria-label="בחרו את הרכב שלכם">
     <div class="panel">
       <div class="stage">
         <div class="glow" aria-hidden="true"></div>
@@ -1006,7 +1006,7 @@ body.tour-open .tour{opacity:1;pointer-events:auto}
 
     <div class="stage">
       <p class="kicker">אופנוע או רכב?</p>
-      <h2>בחרו את <span class="hand">הכרכרה שלכם</span></h2>
+      <h2>בחרו את <span class="hand">הרכב שלכם</span></h2>
 
       <div class="switch" id="switch" data-mode="cars" role="group" aria-label="רכב או אופנוע">
         <span class="pill" aria-hidden="true"></span>
@@ -1043,7 +1043,7 @@ body.tour-open .tour{opacity:1;pointer-events:auto}
     <section class="reviews pre" data-fx="a" aria-label="המלצות לקוחות">
     <div class="bg" aria-hidden="true"><img src="assets/05/bg.jpg" alt=""></div>
     <div class="content">
-      <h2 data-move data-text>לא חשבנו שזה יהיה כל כך <span class="hand">מושלם</span></h2>
+      <h2 data-move data-text>לא חשבנו שזה יהיה <span class="hand">כל כך מושלם</span></h2>
       <p class="sub" data-move data-text>לא מאמינים לנו? שמעו מה אנשים שכבר עברו את זה מספרים</p>
 
       <div class="stage" data-move>
