@@ -1711,6 +1711,8 @@
     .ct-next .s{display:block;margin-top:6px;font-size:14px;line-height:1.3;color:rgba(255,255,255,.6)}
     .ct-next p{display:none}
   }
+  /* why cards: one frame for every avatar (the tallest file's ratio), image kept whole and sat on the bottom, so all titles start on one line */
+  .why-card .av{aspect-ratio:520/593;height:auto;object-fit:contain;object-position:50% 100%}
   /* Site font: FB Singulari (web licence). Numbers and English stay in Roboto, typed text stays in IBM Plex */
   @font-face{font-family:'Singulari';src:url(assets/fonts/singulari-regular.woff2) format('woff2');font-weight:100 449;size-adjust:93%;ascent-override:82%;descent-override:21%;line-gap-override:0%;font-display:swap;unicode-range:U+0590-05FF,U+FB1D-FB4F,U+0020-0040,U+005B-0060,U+007B-007E;}
   @font-face{font-family:'Singulari';src:url(assets/fonts/singulari-medium.woff2) format('woff2');font-weight:450 549;size-adjust:86%;ascent-override:82%;descent-override:21%;line-gap-override:0%;font-display:swap;unicode-range:U+0590-05FF,U+FB1D-FB4F,U+0020-0040,U+005B-0060,U+007B-007E;}
@@ -1746,7 +1748,7 @@
       <a class="pill pill-line" href="#work">לפרוייקטים</a>
       <p class="sk-note">20 דקות, סקיצה ראשונה לאתר שלכם, בלי התחייבות</p>
     </div>
-    <p class="facts"><span class="fi">לעסקים שגדלו, </span><span class="fi ai-grad">והאתר נשאר מאחור</span></p>
+    <p class="facts"><span class="fi">אתרי תדמית ודפי נחיתה לעסקים</span><span class="fd">   •   </span><span class="fi">עיצוב שמביא תוצאות עסקיות</span><span class="fd">   •   </span><span class="fi ai-grad">אתר שנראה מקצועי כמו העסק שלכם</span></p>
     <div class="strip" role="region" aria-label="אתרים שבניתי"><div class="strip-track"></div></div>
   </section>
 
