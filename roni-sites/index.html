@@ -1764,6 +1764,9 @@
     <section class="proj-section" data-proj="3" id="proj-3">
       <div class="proj-box pv"></div>
     </section>
+    <section class="proj-section" data-proj="4" id="proj-4">
+      <div class="proj-box pv"></div>
+    </section>
   </div>
 
   <section class="why" id="why">
@@ -1912,6 +1915,8 @@
   const PROJECTS = [
     { v:'antar', brand:'AntarTrade · השוואת חברות מימון לסוחרים', title:'אתר ומערכת לניהול עסקאות', url:'https://antartrade.co.il/',
       body:'סוחר שמחפש חברת מימון מוצא עשרות חברות, תנאים שמשתנים כל הזמן וקודי הנחה בכל פינה, ולא יודע על מי לסמוך. האתר מרכז את כל החברות במקום אחד, משווה ביניהן לפי מה שבאמת חשוב ומציג לכל אחת את ההנחה העדכנית. ואחרי שהוא בחר, מערכת ניהול העסקאות עוזרת לו לתעד כל עסקה ולראות איפה הוא מרוויח ואיפה מפסיד, וכך הוא חוזר לאתר כל יום.' },
+    { v:'alef', brand:'א׳ בפיננסים · משכנתאות ואשראי', title:'פורטל עם 26 כלים פיננסיים', url:'https://alef-finance.vercel.app/',
+      body:'מי שעומד לחתום על משכנתא או הלוואה מקבל הצעה מהבנק, ולא יודע אם היא טובה. הפורטל נותן לו לבדוק את זה לבד, לפי נתונים רשמיים, בחינם ובלי הרשמה: הוא מקליד את הריבית שקיבל ורואה מיד איפה היא מול הממוצע. לכל נושא יש חפץ מוכר, בית, ארנק או מפתח, כדי שגם מי שנלחץ ממספרים ימצא את מה שהוא צריך. וכשמתגלה פער, הייעוץ נמצא צעד אחד משם.' },
     { v:'hitbox', brand:'היטבוקס · אימוני אגרוף וכושר', title:'דף נחיתה לתוכנית אימונים', url:'https://hitbox.co.il/hitbox-lp/',
       body:'מי שמגיע לדף רוצה להתחיל, אבל יש לו תירוץ מוכן: אני לא בכושר, אין לי זמן, זה לא בשבילי. הדף עובר איתו על התירוצים אחד אחד. הוא פותח בתוכנית למתחילים מאפס, מראה ציר של 90 יום עם מה שמשתנה בכל שלב, מביא מתאמנים שהיו בדיוק במקום שלו ושם את ההתנגדויות שלו על השולחן במילים שלו. בסוף שאלון קצר נותן לו המלצה אישית, והטופס מגיע כשהוא כבר מחומם.' },
     { v:'kapach', brand:'Kapach Capital · השקעות נדל"ן בדובאי', title:'אתר תדמית לחברת השקעות', url:'https://kapach-capital.co.il/',
@@ -2234,7 +2239,7 @@
 
   /* hero strip: two copies of the same row, so the loop never shows a gap */
   /* one hero per site; the row repeats so a single copy is wider than the screen */
-  const STRIP = [['antar-home','#proj-0'],['joopy-s1','#proj-3'],['kapach-hero','#proj-2'],['noy-hero',''],['hitbox-hero','#proj-1']];
+  const STRIP = [['antar-home','#proj-0'],['joopy-s1','#proj-4'],['kapach-hero','#proj-3'],['noy-hero',''],['hitbox-hero','#proj-2']];
   const row = STRIP.map(([f, href]) => {
     const NAMES = {'antar-home':'AntarTrade','joopy-s1':'Incentive Solutions','kapach-hero':'Kapach Capital','noy-hero':'נוי','hitbox-hero':'היטבוקס'};
     const inner = '<img src="assets/strip/' + f + '.webp" alt="' + (NAMES[f] || '') + '" decoding="async">';
