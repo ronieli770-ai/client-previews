@@ -1,0 +1,25 @@
+
+.rv{--gr:#E4EBF8;position:relative;background:var(--gr)}
+.st{position:relative;display:flex;flex-direction:column;min-height:100svh;background:var(--gr)}
+.rv-on:after{content:"";display:block;height:100svh}
+.rv-on .st{position:sticky;top:0;margin-top:-100svh;z-index:0}
+.rv-on .me.me.me.me{position:relative;z-index:3;min-height:100lvh;border-radius:0 0 var(--cr,0px) var(--cr,0px)}
+.rv-on .st>*{transform:translateY(var(--up,0px))}
+#ask#ask{position:relative;z-index:2;flex:1;display:grid;align-items:center;background:none;padding:112px 0 32px}
+.ask.ask.ask.ask{background:none;box-shadow:none;border-radius:0;padding:0}
+.ask.ask.ask>div:first-child p{font-size:24px;line-height:1.35}
+.ask.ask.ask form.card{background:var(--white);border-radius:40px;padding:36px 40px 40px;box-shadow:var(--s3)}
+.ask.ask form.card :is(input[type=text],input[type=tel],select,textarea,.sel-b),#ask .card input[type=checkbox]:not(:checked){background-color:var(--soft)}
+.ask.ask form.card :is(input[type=text],input[type=tel]):focus,.ask.ask form.card .sel-b:is(:hover,:focus-visible),.ask.ask form.card .picking .sel-b{background-color:color-mix(in srgb,var(--sky) 26%,var(--white))}
+
+[data-hs] .hdr.hdr{background:#E4EBF8}
+
+.st footer.ft-top{position:relative;z-index:1;background:none;color:var(--navy);border-radius:0;padding:0 0 88px}
+.st .ft-top .cols.cols{display:block;padding:0;border:0}
+.st .ft-top .ft-site.ft-site{background:none;margin:0;color:var(--navy)}
+.st .ft-top .cols.cols .ft-site li a{color:var(--navy)}.st .ft-top .cols.cols .ft-site li a:hover{color:color-mix(in srgb,var(--sky) 70%,var(--navy))}
+.st .ft-top .cols.cols .ft-site .reach a{background:var(--white);color:var(--navy)}.st .ft-top .cols.cols .ft-site .reach a:hover{background:color-mix(in srgb,var(--sky) 26%,var(--white))}
+main+footer{position:relative;z-index:1}
+main:has(.rv){background:linear-gradient(#E4EBF8,#E4EBF8) bottom/100% 120px no-repeat;padding-bottom:0}main+footer{margin-top:0!important}
+main+footer:before{content:"";position:absolute;inset:-55px 0 auto;height:56px;border-radius:56px 56px 0 0;background:var(--navy)}
+@media(max-width:900px){#ask#ask{padding:104px 0 32px}.ask.ask.ask form.card{border-radius:30px;padding:26px 18px 20px}.ask.ask.ask>div:first-child p{font-size:18px}.st footer.ft-top{padding-bottom:64px}main+footer:before{inset:-35px 0 auto;height:36px;border-radius:36px 36px 0 0}}
