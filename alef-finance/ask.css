@@ -1,10 +1,14 @@
 
-.rv{--gr:#E4EBF8;position:relative;background:var(--gr)}
-.st{position:relative;display:flex;flex-direction:column;min-height:calc(100svh - 128px);z-index:1}
-.rv-on:after{content:"";display:block;height:100svh}
-.rv-on .st{position:sticky;top:0;margin-top:-100svh}
-.rv-on .me.me.me.me{position:relative;z-index:3;min-height:100lvh;border-radius:0 0 var(--cr,0px) var(--cr,0px)}
-.rv-on .st>*{transform:translateY(var(--up,0px))}
+.rv{--gr:#E4EBF8;overflow-x:clip;position:relative;background:var(--gr)}
+.st{position:relative;display:flex;flex-direction:column;min-height:calc(100svh - 128px)}
+.rv-on:after{content:"";display:block;height:170svh}
+.rv-on .me.me.me.me{position:sticky;top:var(--mt,0px);z-index:2;min-height:100svh}
+.rv-on .ask>div:first-child>*{opacity:var(--tx,1);transform:translateY(calc((1 - var(--tx,1))*28px))}
+.rv-on .ask form.card{opacity:var(--fm,1);transform:translateY(calc((1 - var(--fm,1))*44px))}
+.rv-on .st{position:sticky;top:0;z-index:1;margin-top:-100svh}
+.rim{position:absolute;inset:0;width:100%;height:100%;z-index:9;overflow:visible;pointer-events:none;fill:none;stroke:var(--pink);stroke-linejoin:round}
+.rv-on .st.wait{pointer-events:none}
+@media(max-width:900px){.rv-on:after{height:130svh}}
 #ask#ask{position:relative;z-index:2;flex:1;display:grid;align-items:center;background:none;padding:112px 0 96px}
 .ask.ask.ask.ask{background:none;box-shadow:none;border-radius:0;padding:0}
 .ask.ask.ask>div:first-child p{font-size:24px;line-height:1.35}
@@ -15,6 +19,6 @@
 [data-hs][data-hd="l"] .hdr.hdr{background:#E4EBF8}
 
 html main+footer{position:relative;z-index:0;border-radius:0;overflow:visible;padding-top:16px}
-main:has(.rv){background:linear-gradient(#E4EBF8,#E4EBF8) bottom/100% 120px no-repeat;padding-bottom:0}main+footer{margin-top:0!important}
+main:has(.rv){padding-bottom:0}main+footer{margin-top:0!important}
 main+footer:before{content:"";position:absolute;inset:-55px 0 auto;height:56px;border-radius:56px 56px 0 0;background:var(--navy)}
 @media(max-width:900px){#ask#ask{padding:104px 0 84px}.ask.ask.ask form.card{border-radius:30px;padding:26px 18px 20px}.ask.ask.ask>div:first-child p{font-size:18px}main+footer:before{inset:-35px 0 auto;height:36px;border-radius:36px 36px 0 0}}
