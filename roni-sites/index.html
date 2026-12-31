@@ -3231,6 +3231,8 @@ html.sg.sg .about .af .af-lcol a{margin-right:0!important;margin-left:auto!impor
 html.sg.sg .about .ph{--fs:min(100svh - 200 * var(--u),600 * var(--u));--fe:calc(858 * var(--u));-webkit-mask-image:linear-gradient(#000 var(--fs),rgba(0,0,0,.72) calc(var(--fs) + (var(--fe) - var(--fs)) * .35),rgba(0,0,0,.25) calc(var(--fs) + (var(--fe) - var(--fs)) * .7),transparent var(--fe));mask-image:linear-gradient(#000 var(--fs),rgba(0,0,0,.72) calc(var(--fs) + (var(--fe) - var(--fs)) * .35),rgba(0,0,0,.25) calc(var(--fs) + (var(--fe) - var(--fs)) * .7),transparent var(--fe))}
 }
 @media(max-width:900px){html.sg .ab-curl{display:none}}
+/* phone: the portrait 15% smaller, recentred */
+@media(max-width:900px){html.sg.sg .about .ph{width:107vw!important;height:95vw!important;left:12vw!important}html.sg.sg .about .ph .fig{width:107vw!important;height:143.8vw!important;top:-1.7vw!important}}
 @media(prefers-reduced-motion:reduce){.ab-curl path{stroke-dashoffset:0!important;transition:none!important}}
 </style>
 <script>(()=>{const s=document.getElementById('about'),m=s&&s.querySelector('.af-smile');if(!m)return;m.insertAdjacentHTML('beforeend','<svg class="ab-curl" viewBox="0 0 120 112" aria-hidden="true"><path pathLength="1" d="M114 98C78 108 36 96 40 66 44 42 78 44 74 66 69 90 22 78 26 10"/><path class="ahd" pathLength="1" d="M9 27 26 8 41 28"/></svg>');new IntersectionObserver((e,o)=>e.forEach(x=>{if(x.isIntersecting){s.classList.add('seen');o.disconnect()}}),{threshold:.5}).observe(s)})()</script>
@@ -3281,5 +3283,28 @@ function f(){var r=sec.getBoundingClientRect(),H=innerHeight,p=Math.min(.999,Mat
 addEventListener('scroll',f,{passive:true});addEventListener('resize',f);f();
 L.forEach(function(li,i){li.querySelector('button').onclick=function(){var r=sec.getBoundingClientRect();scrollTo({top:r.top+scrollY+(r.height-innerHeight)*(i+.5)/N,behavior:'smooth'})}});
 })();</script>
+<style id="mob-hero">
+/* phone hero, 31.12: the whole composition sits higher, the handwritten line belongs to the copy above it, and the badge rides on the covers */
+@media(max-width:900px){
+html.sg .intro.intro{justify-content:flex-start;min-height:0;padding-top:clamp(104px,14.5svh,116px);padding-bottom:78px}
+html[data-f].sg.sg .intro .facts .ai-grad{margin-top:-.17em}
+html.sg .intro .row{margin-top:24px}html.sg .intro .sk-note{margin-top:-2px}
+html.sg .intro .strip{margin-top:-14px!important}
+html.sg .intro .st{bottom:36px}
+}
+</style>
+<style id="phone-cards-heads">
+/* phones: the project card glow spreads as soft diagonal patches, and headings with handwriting get more line height */
+@media (max-width:860px){
+  html.sg.sg .proj-box.pv{background:
+    radial-gradient(circle 250px at 100% 100%,rgba(222,78,36,1) 0%,rgba(201,67,31,.66) 36%,rgba(160,50,22,.2) 72%,transparent 100%),
+    radial-gradient(circle 230px at 46% calc(100% - 120px),rgba(168,52,23,.62) 0%,rgba(130,40,17,.3) 50%,transparent 100%),
+    radial-gradient(circle 240px at -4% calc(100% - 330px),rgba(178,56,25,.62) 0%,rgba(122,37,16,.28) 50%,transparent 100%),
+    #080605}
+  html.sg.sg :is(h1,h2,h3):has(.hand):not(.bax *),html.sg.sg #why h2{line-height:44px!important}
+  html.sg.sg .about h2:has(.hand){line-height:50px!important}
+  html.sg.sg footer.sf{margin-top:-1px} /* closes a sub-pixel seam above the footer */
+}
+</style>
 </body>
 </html>
